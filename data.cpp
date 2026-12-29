@@ -102,7 +102,6 @@ void createPlayer(Tournament &t) {
 
 // I.S. Jumlah pemain baru antara 1 dan 6. Daftar tujuan masih bisa menampungnya.
 // F.S. Jika semua ID dan data valid, sisipkan pemain ke daftar tujuan.
-//      Jika ada kesalahan, daftar tujuan tidak berubah.
 bool inputPemain(Tournament &t, adrPlayer &daftar, int jumlah) {
     Player formulir[6];
     bool valid = jumlah >= 1 && jumlah <= 6;
