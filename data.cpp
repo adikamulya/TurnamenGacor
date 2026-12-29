@@ -3,7 +3,7 @@
 // I.S. Turnamen baru dibuat.
 // F.S. Kedua list kosong.
 void createTournament(Tournament &t) {
-    t.teams = nullptr;
+    t.firstTeam = nullptr;
     t.freeList = nullptr;
 }
 
@@ -14,7 +14,7 @@ void createTeam(Tournament &t) {
     string nama, kampus, pelatih;
     int jumlah = 0;
     bool mulai = false;
-    adrTeam cek = t.teams;
+    adrTeam cek = t.firstTeam;
     while (cek != nullptr) {
         jumlah++;
         if (cek->lastMatch > 0) {
@@ -30,7 +30,7 @@ void createTeam(Tournament &t) {
     } else {
         cout << "Nama tim: ";
         cin >> nama;
-        if (findTeam(t.teams, nama) != nullptr) {
+        if (findTeam(t.firstTeam, nama) != nullptr) {
             cout << "Nama tim sudah dipakai.\n";
         } else if (cin) {
             cout << "Asal kampus: ";
@@ -55,7 +55,7 @@ void createTeam(Tournament &t) {
                     tim->lastPosition = 0;
                     tim->player = daftar;
                     tim->next = nullptr;
-                    insertTeam(t.teams, tim);
+                    insertTeam(t.firstTeam, tim);
                     cout << "Tim dan pemain berhasil didaftarkan.\n";
                 } else {
                     cout << "Pendaftaran tim dibatalkan.\n";
@@ -68,12 +68,12 @@ void createTeam(Tournament &t) {
 // I.S. Pemain baru harus memiliki tim tujuan yang sudah terdaftar.
 // F.S. Pemain langsung masuk ke daftar anggota jika tim belum penuh.
 void createPlayer(Tournament &t) {
-    adrTeam cek = t.teams;
+    adrTeam cek = t.firstTeam;
     while (cek != nullptr && cek->lastMatch == 0) {
         cek = cek->next;
     }
 
-    if (t.teams == nullptr) {
+    if (t.firstTeam == nullptr) {
         cout << "Daftarkan tim beserta pemain lewat menu 1.\n";
     } else if (cek != nullptr) {
         cout << "Pendaftaran sudah ditutup.\n";
@@ -81,7 +81,7 @@ void createPlayer(Tournament &t) {
         string nama;
         cout << "Nama tim: ";
         cin >> nama;
-        adrTeam tim = findTeam(t.teams, nama);
+        adrTeam tim = findTeam(t.firstTeam, nama);
         if (tim == nullptr) {
             cout << "Tim tidak ditemukan.\n";
         } else {
@@ -184,7 +184,7 @@ adrPlayer findPlayer(Tournament &t, int id) {
     while (head != nullptr && head->id != id) {
         head = head->next;
     }
-    adrTeam tim = t.teams;
+    adrTeam tim = t.firstTeam;
     while (head == nullptr && tim != nullptr) {
         head = tim->player;
         while (head != nullptr && head->id != id) {
@@ -201,7 +201,7 @@ void searchTeam(Tournament &t) {
     string nama;
     cout << "Nama tim: ";
     cin >> nama;
-    adrTeam tim = findTeam(t.teams, nama);
+    adrTeam tim = findTeam(t.firstTeam, nama);
     if (tim == nullptr) {
         cout << "Tim tidak ditemukan.\n";
     } else {
@@ -248,7 +248,7 @@ void showAllTeams(adrTeam teams) {
 // I.S. Daftar pemain boleh kosong.
 // F.S. Tiap pemain tampil sekali dengan nama tim atau keterangan tanpa tim.
 void showAllPlayers(Tournament &t) {
-    adrTeam tim = t.teams;
+    adrTeam tim = t.firstTeam;
     bool ada = false;
     while (tim != nullptr) {
         adrPlayer p = tim->player;
@@ -282,13 +282,13 @@ void editTeam(Tournament &t) {
     string nama, namaBaru, kampus, pelatih;
     cout << "Nama tim: ";
     cin >> nama;
-    adrTeam tim = findTeam(t.teams, nama);
+    adrTeam tim = findTeam(t.firstTeam, nama);
     if (tim == nullptr){
         cout << "Tim tidak ditemukan.\n";
     }else{
         cout << "Nama tim baru: ";
         cin >> namaBaru;
-        adrTeam lain = findTeam(t.teams, namaBaru);
+        adrTeam lain = findTeam(t.firstTeam, namaBaru);
         if (lain != nullptr && lain != tim){
             cout << "Nama tim sudah dipakai.\n";
         }else if(cin){

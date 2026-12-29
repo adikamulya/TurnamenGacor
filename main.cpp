@@ -58,7 +58,7 @@ int main() {
         } else if (pilihan == 4) {
             searchPlayer(t);
         } else if (pilihan == 5) {
-            showAllTeams(t.teams);
+            showAllTeams(t.firstTeam);
         } else if (pilihan == 6) {
             showAllPlayers(t);
         } else if (pilihan == 7) {
@@ -80,7 +80,7 @@ int main() {
         } else if (pilihan == 15) {
             leaderboard(t);
         } else if (pilihan == 16) {
-            teamStanding(t.teams);
+            teamStanding(t.firstTeam);
         } else if (pilihan == 17) {
             disqualifyTeam(t);
         } else if (pilihan == 18) {

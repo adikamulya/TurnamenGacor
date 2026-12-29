@@ -27,7 +27,7 @@ struct Team {
 };
 
 struct Tournament {
-    adrTeam teams;
+    adrTeam firstTeam;
     adrPlayer freeList;
 };
 
