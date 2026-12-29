@@ -133,7 +133,6 @@ bool inputPemain(Tournament &t, adrPlayer &daftar, int jumlah) {
             }
         }
     }
-
     if (valid) {
         for (int i = 0; i < jumlah; i++) {
             adrPlayer p = new Player;
@@ -203,9 +202,7 @@ void searchTeam(Tournament &t) {
     string nama;
     cout << "Nama tim: ";
     cin >> nama;
-
     adrTeam tim = findTeam(t.teams, nama);
-
     if (tim == nullptr) {
         cout << "Tim tidak ditemukan.\n";
     } else {
@@ -219,9 +216,7 @@ void searchPlayer(Tournament &t) {
     int id = 0;
     cout << "ID pemain: ";
     cin >> id;
-
     adrPlayer p = findPlayer(t, id);
-
     if (p == nullptr) {
         cout << "Pemain tidak ditemukan.\n";
     } else {
@@ -285,9 +280,52 @@ void showAllPlayers(Tournament &t) {
 // I.S. Data tim tersedia.
 // F.S. Identitas tim diperbarui tanpa mengubah anggota dan poin.
 void editTeam(Tournament &t) {
+    string nama, namaBaru, kampus, pelatih;
+    cout << "Nama tim: ";
+    cin >> nama;
+    adrTeam tim = findTeam(t.teams, nama);
+    if (tim == nullptr){
+        cout << "Tim tidak ditemukan.\n";
+    }else{
+        cout << "Nama tim baru: ";
+        cin >> namaBaru;
+        adrTeam lain = findTeam(t.teams, namaBaru);
+        if (lain != nullptr && lain != tim){
+            cout << "Nama tim sudah dipakai.\n";
+        }else if(cin){
+            cout << "Asal kampus baru: ";
+            cin >> kampus;
+            cout << "Pelatih baru: ";
+            cin >> pelatih;
+            if (cin){
+                tim->name = namaBaru;
+                tim->kampus = kampus;
+                tim->coach = pelatih;
+                cout << "Data tim diperbarui.\n";
+            }
+        }
+    }
 }
 
 // I.S. Data pemain tersedia.
 // F.S. Nickname dan role diperbarui tanpa mengubah ID, poin, dan keanggotaan.
-void editPlayer(Tournament &t) {
+void editPlayer(Tournament &t){
+    int id = 0;
+    cout << "ID Pemain: ";
+    cin >> id;
+    adrPlayer p = findPlayer(t, id);
+    if (p == nullptr){
+        cout << "Pemain tidak ditemukan.\n";
+    }else{
+        string nick, role;
+        cout << "Nickname baru: ";
+        cin >> nick;
+        cout << "Role baru: ";
+        cin >> role;
+        if (cin){
+            p->nickname = nick;
+            p->role = role;
+            cout << "Data pemain diperbarui.\n";
+        }
+    }
 }
