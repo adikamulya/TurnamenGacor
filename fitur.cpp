@@ -5,6 +5,7 @@
 bool validResult(adrTeam teams, adrTeam tim, int match, int posisi) {
     adrTeam p;
     bool valid;
+    int jumlahTim = 0;
 
     valid = true;
     p = teams;
@@ -15,7 +16,7 @@ bool validResult(adrTeam teams, adrTeam tim, int match, int posisi) {
         valid = false;
     } else if (match != tim->lastMatch + 1){
         valid = false;
-    } else if (posisi < 0 || posisi > 16){
+    } else if (posisi < 0){
         valid = false;
     }
 
@@ -29,7 +30,11 @@ bool validResult(adrTeam teams, adrTeam tim, int match, int posisi) {
         } else if (p->lastMatch > 0 && p->lastPosition == 0 && posisi != 0){
             valid = false;
         }
+        jumlahTim++;
         p = p->next;
+    }
+    if (posisi > jumlahTim){
+        valid = false;
     }
     return valid;
 }
@@ -51,11 +56,6 @@ void updatePoint(Tournament &t) {
         cin >> match;
         cout << "Placement: ";
         cin >> position;
-        while (position < 0 || position > 16){
-            cout << "Placement Invalid: ";
-            cout << "Placement: ";
-            cin >> position;
-        }
         if (validResult(t.firstTeam, p, match, position)){
             q = p->player;
             while (q != nullptr){
@@ -224,10 +224,13 @@ void disqualifyTeam(Tournament &t) {
     if (p != nullptr){
         if (p == t.firstTeam){
             deleteFirstTeam(t.firstTeam, p);
+            cout << p->name << (" Telah di diskualifikasi") << endl;
         } else if (p->next == nullptr){
             deleteLastTeam(t.firstTeam, p);
+            cout << p->name << (" Telah di diskualifikasi") << endl;
         } else {
             deleteAfterTeam(prev, p);
+            cout << p->name << (" Telah di diskualifikasi") << endl;
         }
     }
 }
